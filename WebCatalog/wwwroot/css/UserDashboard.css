@@ -1,0 +1,92 @@
+﻿/* Основной стиль для страницы UserDashboard */
+.dashboard-container {
+    font-family: 'Arial', sans-serif;
+    background-color: #2e1b47;  /* Темный фон */
+    color: #fff;  /* Белый текст */
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Заголовок приветствия */
+.welcome-message h2 {
+    font-size: 2.5rem;
+    color: #f0b4b1; /* Цвет приветствия */
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Карточка с информацией */
+.card {
+    background-color: #3f2b4b;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.card-header h4 {
+    font-size: 2rem;
+    color: #f0b4b1;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.card-body {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.card-body p {
+    margin-bottom: 15px;
+}
+
+.card-body strong {
+    color: #f0b4b1;
+}
+
+/* Кнопка выхода */
+.logout-btn {
+    display: flex;
+    justify-content: center;
+}
+
+.logout-btn .btn {
+    background-color: #f0b4b1; 
+    color: #2e1b47;
+    padding: 12px 30px;
+    font-size: 1.3rem;
+    border-radius: 5px;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.logout-btn .btn:hover {
+    background-color: #2e1b47;
+    color: #f0b4b1;
+    transform: scale(1.1);
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 20px;
+    }
+
+    .welcome-message h2 {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .logout-btn .btn {
+        font-size: 1.1rem;
+        padding: 10px 25px;
+    }
+}

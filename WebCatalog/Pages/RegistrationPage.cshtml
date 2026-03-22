@@ -1,0 +1,186 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="register-container">
+    <!-- Hero секция -->
+    <section class="register-hero py-5">
+        <div class="container text-center">
+            <h1 class="display-4 mb-4" style="color: #2e1b47; font-weight: bold;">
+                <i class="fas fa-user-plus me-3"></i>Регистрация
+            </h1>
+            <p class="lead mb-0" style="color: #555;">Создайте аккаунт для работы с 3D моделями</p>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <!-- Форма регистрации -->
+            <div class="col-lg-6 col-md-8">
+                <div class="card register-card shadow-lg border-0" style="
+                    border-radius: 25px; 
+                    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+                    overflow: hidden;
+                    box-shadow: 0 20px 60px rgba(46, 27, 71, 0.15);
+                ">
+                    <div class="card-header py-4 text-center" style="
+                        background: linear-gradient(135deg, #f0b4b1 0%, #e8a4a0 100%);
+                        border-radius: 25px 25px 0 0;
+                    ">
+                        <h4 class="mb-0" style="color: #2e1b47; font-weight: bold; font-size: 1.5rem;">
+                            Создать аккаунт
+                        </h4>
+                    </div>
+                    
+                    <!-- Сообщение -->
+                    @if (!string.IsNullOrEmpty(Model.Message))
+                    {
+                        <div class="alert @(Model.Message.Contains("успешно") ? "alert-success" : "alert-danger") mx-4 mt-4" role="alert">
+                            @Model.Message
+                        </div>
+                    }
+
+                    <div class="card-body p-5">
+                        <form method="post">
+                            <!-- Первая строка -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label asp-for="User.Name" class="form-label fw-bold" style="color: #2e1b47;">Имя</label>
+                                    <input asp-for="User.Name" class="form-control register-input" placeholder="Введите имя" />
+                                    <span asp-validation-for="User.Name" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="User.Surname" class="form-label fw-bold" style="color: #2e1b47;">Фамилия</label>
+                                    <input asp-for="User.Surname" class="form-control register-input" placeholder="Введите фамилию" />
+                                    <span asp-validation-for="User.Surname" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Вторая строка -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label asp-for="User.Email" class="form-label fw-bold" style="color: #2e1b47;">Email</label>
+                                    <input asp-for="User.Email" type="email" class="form-control register-input" placeholder="example@email.com" />
+                                    <span asp-validation-for="User.Email" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="User.Phone" class="form-label fw-bold" style="color: #2e1b47;">Телефон</label>
+                                    <input asp-for="User.Phone" class="form-control register-input" placeholder="+371 20 000 123" />
+                                    <span asp-validation-for="User.Phone" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Третья строка -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label asp-for="User.Login" class="form-label fw-bold" style="color: #2e1b47;">Логин</label>
+                                    <input asp-for="User.Login" class="form-control register-input" placeholder="Ваш логин" />
+                                    <span asp-validation-for="User.Login" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="User.Patronymic" class="form-label fw-bold" style="color: #2e1b47;">Отчество</label>
+                                    <input asp-for="User.Patronymic" class="form-control register-input" placeholder="Опционально" />
+                                </div>
+                            </div>
+
+                            <!-- Пароль -->
+                            <div class="mb-4">
+                                <label asp-for="User.Password" class="form-label fw-bold" style="color: #2e1b47;">Пароль</label>
+                                <input asp-for="User.Password" type="password" class="form-control register-input" placeholder="Минимум 6 символов" />
+                                <span asp-validation-for="User.Password" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Кнопка регистрации -->
+                            <div class="d-grid mb-4">
+                                <button type="submit" class="btn register-btn">
+                                    <i class="fas fa-user-check me-2"></i>
+                                    Зарегистрироваться
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Ссылка на логин -->
+                        <div class="text-center">
+                            <p class="mb-0" style="color: #666;">
+                                Уже есть аккаунт? 
+                                <a asp-page="/Login" style="
+                                    color: #f0b4b1; 
+                                    font-weight: 600; 
+                                    text-decoration: none;
+                                ">
+                                    Войти в систему
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .register-hero {
+        background: linear-gradient(135deg, #f0b4b1 0%, #f8d7d4 100%);
+        border-radius: 0 0 30px 30px;
+    }
+
+    .register-input {
+        border: 2px solid #f0f0f0;
+        border-radius: 12px;
+        padding: 14px 20px;
+        font-size: 1.05rem;
+        transition: all 0.3s ease;
+        background: #fafafa;
+    }
+
+    .register-input:focus {
+        border-color: #f0b4b1;
+        box-shadow: 0 0 0 0.2rem rgba(240, 180, 177, 0.25);
+        background: #fff;
+        transform: translateY(-1px);
+    }
+
+    .register-btn {
+        background: linear-gradient(135deg, #f0b4b1, #e8a4a0) !important;
+        color: #2e1b47 !important;
+        border: none !important;
+        padding: 16px !important;
+        font-size: 1.2rem !important;
+        font-weight: 600 !important;
+        border-radius: 15px !important;
+        box-shadow: 0 10px 30px rgba(240, 180, 177, 0.4) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .register-btn:hover {
+        background: linear-gradient(135deg, #2e1b47, #4a355e) !important;
+        color: #f0b4b1 !important;
+        transform: translateY(-3px) !important;
+        box-shadow: 0 15px 40px rgba(46, 27, 71, 0.4) !important;
+    }
+
+    .register-card {
+        animation: slideUp 0.6s ease-out;
+    }
+
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .register-hero {
+            border-radius: 0;
+            padding: 40px 20px !important;
+        }
+    }
+</style>

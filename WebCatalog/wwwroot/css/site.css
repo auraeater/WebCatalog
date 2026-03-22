@@ -1,0 +1,215 @@
+/* Основной стиль для страницы — ВЫШЕ Bootstrap! */
+html {
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f5f5;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Заголовок и меню */
+.navbar {
+    background-color: #f0b4b1 !important;
+    padding: 10px 0;
+    flex-shrink: 0 !important;
+}
+
+    .navbar .navbar-brand {
+        font-size: 1.8rem;
+        color: #2e1b47;
+        font-weight: bold;
+    }
+
+.navbar-nav .nav-link {
+    color: #2e1b47 !important;
+    font-size: 1.1rem;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+    .navbar-nav .nav-link:hover {
+        color: #f0b4b1 !important;
+    }
+
+.navbar-toggler {
+    border-color: #f0b4b1;
+}
+
+.navbar-toggler-icon {
+    background-color: #f0b4b1;
+}
+
+.logo {
+    width: 40px;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+
+/* Основной контент */
+.container {
+    flex: 1 !important;
+    padding-top: 1rem;
+}
+
+main {
+    box-sizing: border-box;
+}
+
+
+/* Footer */
+.footer {
+    background-color: #f0b4b1 !important;
+    color: #2e1b47;
+    padding: 20px 0;
+    text-align: center;
+    flex-shrink: 0 !important;
+}
+
+    .footer .container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .footer p {
+        margin: 0 0 10px 0;
+    }
+
+    .footer a {
+        color: #2e1b47;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+
+        .footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+
+/* Остальные стили как у тебя */
+.form-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+
+/* Форма авторизации */
+.form-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form label {
+    font-weight: bold;
+    color: #2e1b47;
+}
+
+.auth-form .form-control {
+    padding: 10px;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .auth-form .form-control:focus {
+        border-color: #f0b4b1;
+        box-shadow: 0 0 5px rgba(240, 180, 177, 0.6);
+    }
+
+.auth-form button {
+    background-color: #f0b4b1;
+    color: #2e1b47;
+    padding: 12px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 5px;
+    width: 100%;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+    .auth-form button:hover {
+        background-color: #2e1b47;
+        color: #f0b4b1;
+        transform: scale(1.05);
+    }
+
+
+/* Стили для страницы "О нас" */
+
+.hero {
+    background-color: #f0b4b1;
+}
+
+.about-section {
+    background-color: #ffffff;
+}
+
+    .about-section h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #2e1b47;
+    }
+
+.team-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+    .team-card img {
+        border-radius: 10px;
+        height: 200px;
+        object-fit: cover;
+    }
+
+.btn-pink {
+    background-color: #f0b4b1;
+    color: #2e1b47;
+    border: 1px solid #2e1b47;
+    font-size: 1.2rem;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+    .btn-pink:hover {
+        background-color: #2e1b47;
+        color: #f0b4b1;
+        transform: scale(1.05);
+    }
+
+.contact-section {
+    background-color: #f5f5f5;
+    margin-bottom: 30px;
+}
+
+    .contact-section h2 {
+        color: #2e1b47;
+    }
+
+    .contact-section .btn-pink {
+        background-color: #f0b4b1;
+        color: #2e1b47;
+    }

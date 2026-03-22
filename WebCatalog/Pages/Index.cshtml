@@ -1,0 +1,35 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Вход";
+}
+
+
+
+<div class="container">
+    <div class="form-container">
+        <h2 class="text-center">Авторизация</h2>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert-danger">@Model.Message</div>
+        }
+
+        <form method="post" class="auth-form">
+            <div class="form-group">
+                <label for="LoginInput_Login">Логин</label>
+                <input type="text" id="LoginInput_Login" name="Login" class="form-control" placeholder="Введите ваш логин" />
+            </div>
+            <div class="form-group">
+                <label for="LoginInput_Password">Пароль</label>
+                <input type="password" id="LoginInput_Password" name="Password" class="form-control" placeholder="Введите ваш пароль" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Войти</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a href="/RegistrationPage">Нет аккаунта? Регистрация</a>
+        </div>
+    </div>
+</div>
+

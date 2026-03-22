@@ -1,0 +1,131 @@
+﻿@page "/Privacy"
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Конфиденциальность";
+}
+
+<section class="hero text-center text-white py-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Политика конфиденциальности</h1>
+        <p class="lead">Дата вступления в силу: 21 марта 2026</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <article class="privacy-policy">
+                    <h2 class="h3 mb-4">1. Общие положения</h2>
+                    <p>
+                        Добро пожаловать на наш сервис 3D моделей! Мы уважаем вашу конфиденциальность и стремимся защитить ваши персональные данные.
+                        Используя наш сайт, вы соглашаетесь с условиями этой Политики конфиденциальности.
+                    </p>
+
+                    <h2 class="h3 mb-4 mt-5">2. Какие данные мы собираем</h2>
+                    <h5>2.1. Персональные данные</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-user text-primary me-2"></i>Имя пользователя (при регистрации)</li>
+                        <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i>Email адрес</li>
+                        <li class="mb-2"><i class="fas fa-download text-primary me-2"></i>IP адрес при скачивании файлов</li>
+                    </ul>
+
+                    <h5>2.2. Технические данные (автоматически)</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-globe text-primary me-2"></i>Тип браузера и ОС</li>
+                        <li class="mb-2"><i class="fas fa-desktop text-primary me-2"></i>Разрешение экрана</li>
+                        <li class="mb-2"><i class="fas fa-clock text-primary me-2"></i>Время посещения</li>
+                    </ul>
+
+                    <h2 class="h3 mb-4 mt-5">3. Как мы используем данные</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title text-primary"><i class="fas fa-search me-2"></i>Аналитика</h6>
+                                    <p class="card-text small">Улучшение работы сайта и понимание поведения пользователей</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title text-primary"><i class="fas fa-shield-alt me-2"></i>Безопасность</h6>
+                                    <p class="card-text small">Защита от злоупотреблений и спама</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h3 mb-4 mt-5">4. С кем мы делимся данными</h2>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item px-0 border-0 py-2">
+                            <strong>Не делимся:</strong> Ваши персональные данные не передаются третьим лицам
+                        </li>
+                        <li class="list-group-item px-0 border-0 py-2">
+                            <strong>Сервисы хостинга:</strong> Только технические логи для облачных провайдеров
+                        </li>
+                        <li class="list-group-item px-0 border-0 py-2 bg-light">
+                            <strong>По закону:</strong> Только по официальному запросу властей
+                        </li>
+                    </ul>
+
+                    <h2 class="h3 mb-4 mt-5">5. Cookies и трекинг</h2>
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-cookie-bite me-2"></i>Мы используем только необходимые cookies:</h6>
+                        <ul class="mb-0">
+                            <li>Сессионные cookies для авторизации</li>
+                            <li>Cookies для запоминания фильтров поиска</li>
+                            <li>Отсутствуют рекламные cookies</li>
+                        </ul>
+                    </div>
+
+                    <h2 class="h3 mb-4 mt-5">6. Ваши права</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h6 class="card-title text-primary">Доступ к данным</h6>
+                                    <p class="card-text">Запросить копию ваших данных в любой момент</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h6 class="card-title text-primary">Удаление данных</h6>
+                                    <p class="card-text">Удалить аккаунт и все персональные данные</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h3 mb-4 mt-5">7. Безопасность</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-lock text-success me-2"></i>HTTPS шифрование всех соединений</li>
+                        <li class="mb-2"><i class="fas fa-database text-success me-2"></i>Шифрованные пароли (bcrypt)</li>
+                        <li class="mb-2"><i class="fas fa-shield-virus text-success me-2"></i>Регулярные аудиты безопасности</li>
+                    </ul>
+
+                    <h2 class="h3 mb-4 mt-5">8. Контакты</h2>
+                    <div class="card border-0 shadow">
+                        <div class="card-body text-center py-5">
+                            <h5 class="card-title mb-3">Вопросы по конфиденциальности?</h5>
+                            <p class="card-text mb-4">
+                                Для связи с нами посетите нашу <a asp-page="/Contact" class="fw-bold text-decoration-none" style="color: #f0b4b1;">страницу контактов</a>
+                            </p>
+                            <a asp-page="/Contact" class="btn btn-outline-primary btn-lg px-4">Перейти к контактам</a>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5 pt-4 border-top">
+                        <p class="text-muted mb-0">
+                            Последнее обновление: <strong>21 марта 2026</strong><br>
+                            © 2026 Ваш 3D Каталог. Все права защищены.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>

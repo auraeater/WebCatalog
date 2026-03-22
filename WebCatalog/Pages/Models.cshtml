@@ -1,0 +1,196 @@
+﻿@page
+@model ModelsModel
+@{
+    ViewData["Title"] = "Модели";
+}
+
+<!-- Hero секция -->
+<section class="hero text-center text-white py-5">
+    <div class="container py-5">
+        <h1>Все доступные 3D модели</h1>
+        <p class="lead">Выберите категорию для фильтрации</p>
+    </div>
+</section>
+
+<!-- Форма поиска по категориям -->
+<section class="py-4 bg-light border-bottom">
+    <div class="container">
+        <form method="get" class="row g-3 justify-content-center align-items-end">
+            <div class="col-lg-5 col-md-8">
+                <label asp-for="SelectedCategoryId" class="form-label fw-bold fs-5 mb-2">
+                    <i class="fas fa-folder-open me-2 text-primary"></i>Выберите категорию
+                </label>
+                <div class="input-group shadow-sm rounded-3">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="fas fa-list text-primary"></i>
+                    </span>
+                    <select asp-for="SelectedCategoryId" asp-items="Model.CategorySelectList"
+                            class="form-select border-start-0 shadow-none" style="border-radius: 0 0.5rem 0.5rem 0;">
+                        <option value="0">🎨 Все категории (@Model.Categories.Count)</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                        <i class="fas fa-search me-1"></i>Показать
+                    </button>
+                </div>
+                <div class="form-text mt-2">
+                    <small class="text-muted">
+                        @if (Model.SelectedCategoryId.HasValue && Model.SelectedCategoryId != 0)
+                        {
+                            <text>Показаны модели категории <strong>@Model.SelectedCategoryName</strong></text>
+                        }
+                        else
+                        {
+                            <text>Выберите категорию для фильтрации</text>
+                        }
+                    </small>
+                </div>
+            </div>
+        </form>
+
+        <!-- Чипы категорий -->
+        @if (Model.Categories.Any())
+        {
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="text-center mb-3">
+                        <small class="text-muted fw-semibold">📂 Все категории:</small>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        @foreach (var cat in Model.Categories.OrderBy(c => c.Name))
+                        {
+                            <a asp-page="/Models" asp-route-selectedCategoryId="@cat.Id"
+                               class="btn btn-outline-primary btn-sm px-3 py-2 category-chip rounded-pill">
+                                @cat.Name
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Результаты -->
+@if (Model.Models.Any())
+{
+    <section class="models-preview py-5">
+        <div class="container">
+            <div class="row mb-5 align-items-center">
+                <div class="col">
+                    <h2 class="section-title mb-2">
+                        @if (Model.SelectedCategoryId.HasValue && Model.SelectedCategoryId != 0)
+                        {
+                            <text>Модели категории <span class="badge bg-primary fs-6">@Model.SelectedCategoryName</span></text>
+                        }
+                        else
+                        {
+                            <text>Все доступные модели <span class="badge bg-success fs-6">(@Model.Models.Count)</span></text>
+                        }
+                    </h2>
+                </div>
+                <div class="col-auto">
+                    <small class="text-muted">
+                        @Model.Models.Count() @(Model.SelectedCategoryId.HasValue && Model.SelectedCategoryId != 0 ? "моделей" : "всего моделей")
+                    </small>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                @foreach (var item in Model.Models)
+                {
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="card model-card h-100 shadow-sm hover-lift border-0 rounded-3 overflow-hidden">
+                            <img src="@(item.Imageurl ?? "/images/no-image.jpg")"
+                                 class="card-img-top"
+                                 alt="@item.Name"
+                                 style="height: 200px; object-fit: cover;" />
+                            <div class="card-body p-3">
+                                <h6 class="card-title fw-bold mb-2">@item.Name</h6>
+                                <div class="mb-3">
+                                    <span class="badge bg-light text-dark small">@(item.Categories?.Name ?? "Без категории")</span>
+                                </div>
+                                <a asp-page-handler="Download"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-pink w-100 shadow-sm mt-auto">
+                                    <i class="fas fa-download me-1"></i>Скачать
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+else
+{
+    <section class="empty-state py-5 text-center bg-light rounded-4 mx-3 mx-md-0">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center py-5">
+                    <i class="fas fa-cubes fa-6x text-muted mb-4 opacity-75"></i>
+                    <h3 class="text-muted mb-3">
+                        @if (Model.SelectedCategoryId.HasValue && Model.SelectedCategoryId != 0)
+                        {
+                            <text>Модели в категории "<strong>@Model.SelectedCategoryName</strong>" отсутствуют</text>
+                        }
+                        else
+                        {
+                            <text>Каталог моделей пуст</text>
+                        }
+                    </h3>
+                    <p class="lead text-muted mb-4">Будьте первыми, кто добавит 3D модели!</p>
+                    <a asp-page="/AddModel" class="btn btn-pink btn-lg px-5 shadow-lg">
+                        <i class="fas fa-plus-circle me-2"></i>Добавить модель
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<style>
+.btn-pink {
+    background: linear-gradient(135deg, #f0b4b1, #e8a4a0);
+    border: none;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-pink:hover {
+    background: linear-gradient(135deg, #e89fa0, #d69590);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(240, 180, 177, 0.4);
+    color: white !important;
+}
+
+.hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12) !important;
+}
+
+.category-chip {
+    border-radius: 25px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: 2px solid #f0b4b1;
+}
+
+.category-chip:hover {
+    background: #f0b4b1;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.input-group:focus-within {
+    box-shadow: 0 0 0 0.25rem rgba(240, 180, 177, 0.25);
+}
+
+.section-title {
+    font-size: 2rem

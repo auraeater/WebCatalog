@@ -1,0 +1,200 @@
+﻿@page
+@model AboutModel
+@{
+    ViewData["Title"] = "О нас";
+}
+
+<!-- Hero секция -->
+<section class="hero text-center text-white py-5" style="background: linear-gradient(135deg, #f0b4b1 0%, #f8d7d4 100%); border-radius: 0 0 30px 30px;">
+    <div class="container py-5">
+        <h1 class="display-4 mb-4" style="color: #2e1b47; font-weight: bold;">
+            <i class="fas fa-users me-3"></i>О нас
+        </h1>
+        <p class="lead mb-0" style="font-size: 1.3rem; color: #2e1b47;">
+            Мы – команда, которая предоставляет лучшие 3D модели для вашего бизнеса и творчества
+        </p>
+    </div>
+</section>
+
+<!-- Миссия -->
+<section class="mission-section py-5" style="background-color: #f5f5f5;">
+    <div class="container">
+        <h2 class="section-title text-center mb-5" style="color: #2e1b47; font-size: 2.5rem; font-weight: bold;">
+            <i class="fas fa-bullseye me-3"></i>Наша миссия
+        </h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="mission-card p-5" style="
+                    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+                    border-radius: 25px;
+                    box-shadow: 0 15px 50px rgba(46, 27, 71, 0.1);
+                    border: 2px solid #f0b4b1;">
+                    <p class="lead mb-0" style="color: #555; font-size: 1.2rem; line-height: 1.8;">
+                        Мы стремимся предоставить доступ к качественным 3D моделям, которые могут быть использованы
+                        в различных сферах, от игр до дизайна и архитектуры. Мы создали удобную платформу
+                        для поиска, фильтрации и скачивания моделей.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Команда -->
+<section class="team-section py-5" style="background-color: #ffffff;">
+    <div class="container">
+        <h2 class="section-title text-center mb-5" style="color: #2e1b47; font-size: 2.5rem; font-weight: bold;">
+            <i class="fas fa-user-friends me-3"></i>Наша команда
+        </h2>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Иван Иванов -->
+            <div class="col-lg-4 col-md-6">
+                <div class="team-card h-100 shadow-lg border-0" style="
+                    border-radius: 25px;
+                    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+                    overflow: hidden;
+                    transition: all 0.4s ease;
+                    border: 2px solid transparent;
+                    position: relative;"
+                     onmouseover="this.style.borderColor='#f0b4b1'; this.style.transform='translateY(-10px)'"
+                     onmouseout="this.style.borderColor='transparent'; this.style.transform='translateY(0)'">
+
+                    <div class="team-image position-relative overflow-hidden" style="height: 300px;">
+                        <img src="~/images/666.jpg"
+                             class="card-img-top w-100 h-100"
+                             alt="Иван Иванов"
+                             style="object-fit: cover; transition: transform 0.4s ease;"
+                             onmouseover="this.style.transform='scale(1.05)'"
+                             onmouseout="this.style.transform='scale(1)'" />
+                    </div>
+
+                    <div class="card-body p-5 text-center">
+                        <h5 class="card-title mb-2" style="color: #2e1b47; font-size: 1.5rem; font-weight: bold;">
+                            Иван Иванов
+                        </h5>
+                        <p class="card-text mb-0" style="color: #666; font-size: 1.1rem; font-weight: 500;">
+                            Основатель и CEO
+                        </p>
+                        <div class="mt-3" style="border-top: 2px solid #f0b4b1; padding-top: 15px;">
+                            <a href="#" class="me-3" style="color: #f0b4b1; font-size: 1.3rem;" title="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" style="color: #f0b4b1; font-size: 1.3rem;" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Мария Петрова -->
+            <div class="col-lg-4 col-md-6">
+                <div class="team-card h-100 shadow-lg border-0" style="
+                    border-radius: 25px;
+                    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+                    overflow: hidden;
+                    transition: all 0.4s ease;
+                    border: 2px solid transparent;
+                    position: relative;"
+                     onmouseover="this.style.borderColor='#f0b4b1'; this.style.transform='translateY(-10px)'"
+                     onmouseout="this.style.borderColor='transparent'; this.style.transform='translateY(0)'">
+
+                    <div class="team-image position-relative overflow-hidden" style="height: 300px;">
+                        <img src="~/images/777.jpg"
+                             class="card-img-top w-100 h-100"
+                             alt="Мария Петрова"
+                             style="object-fit: cover; transition: transform 0.4s ease;"
+                             onmouseover="this.style.transform='scale(1.05)'"
+                             onmouseout="this.style.transform='scale(1)'" />
+                    </div>
+
+                    <div class="card-body p-5 text-center">
+                        <h5 class="card-title mb-2" style="color: #2e1b47; font-size: 1.5rem; font-weight: bold;">
+                            Мария Петрова
+                        </h5>
+                        <p class="card-text mb-0" style="color: #666; font-size: 1.1rem; font-weight: 500;">
+                            Дизайнер 3D моделей
+                        </p>
+                        <div class="mt-3" style="border-top: 2px solid #f0b4b1; padding-top: 15px;">
+                            <a href="#" class="me-3" style="color: #f0b4b1; font-size: 1.3rem;" title="Behance">
+                                <i class="fab fa-behance"></i>
+                            </a>
+                            <a href="#" style="color: #f0b4b1; font-size: 1.3rem;" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Олег Сидоров -->
+            <div class="col-lg-4 col-md-6">
+                <div class="team-card h-100 shadow-lg border-0" style="
+                    border-radius: 25px;
+                    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+                    overflow: hidden;
+                    transition: all 0.4s ease;
+                    border: 2px solid transparent;
+                    position: relative;"
+                     onmouseover="this.style.borderColor='#f0b4b1'; this.style.transform='translateY(-10px)'"
+                     onmouseout="this.style.borderColor='transparent'; this.style.transform='translateY(0)'">
+
+                    <div class="team-image position-relative overflow-hidden" style="height: 300px;">
+                        <img src="~/images/888.jpg"
+                             class="card-img-top w-100 h-100"
+                             alt="Олег Сидоров"
+                             style="object-fit: cover; transition: transform 0.4s ease;"
+                             onmouseover="this.style.transform='scale(1.05)'"
+                             onmouseout="this.style.transform='scale(1)'" />
+                    </div>
+
+                    <div class="card-body p-5 text-center">
+                        <h5 class="card-title mb-2" style="color: #2e1b47; font-size: 1.5rem; font-weight: bold;">
+                            Олег Сидоров
+                        </h5>
+                        <p class="card-text mb-0" style="color: #666; font-size: 1.1rem; font-weight: 500;">
+                            Разработчик
+                        </p>
+                        <div class="mt-3" style="border-top: 2px solid #f0b4b1; padding-top: 15px;">
+                            <a href="#" class="me-3" style="color: #f0b4b1; font-size: 1.3rem;" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" style="color: #f0b4b1; font-size: 1.3rem;" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Связь с нами -->
+<section class="contact-section py-5" style="background: linear-gradient(135deg, #fff5f5 0%, #f8d7d4 100%);">
+    <div class="container text-center">
+        <h2 class="section-title mb-4" style="color: #2e1b47; font-size: 2.5rem; font-weight: bold;">
+            <i class="fas fa-envelope-open-text me-3"></i>Свяжитесь с нами
+        </h2>
+        <p class="lead mb-4" style="color: #555; font-size: 1.2rem;">
+            Если у вас есть вопросы или предложения, мы всегда рады услышать вас!
+        </p>
+        <a href="mailto:info@webcatalog.com"
+               class="btn btn-lg px-5 py-3"
+               style="
+            background-color: #f0b4b1;
+            color: #2e1b47;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(240, 180, 177, 0.4);
+            transition: all 0.3s ease;"
+               onmouseover="this.style.backgroundColor='#2e1b47'; this.style.color='#fff'; this.style.transform='translateY(-3px)'"
+               onmouseout="this.style.backgroundColor='#f0b4b1'; this.style.color='#2e1b47'; this.style.transform='translateY(0)'">
+            <i class="fas fa-paper-plane me-2"></i>Написать нам
+        </a>
+    </div>
+</section>

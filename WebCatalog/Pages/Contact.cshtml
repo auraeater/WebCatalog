@@ -1,0 +1,118 @@
+﻿@page
+@model ContactModel
+@{
+    ViewData["Title"] = "Контакты";
+}
+
+<!-- Hero секция -->
+<section class="hero text-center text-white py-5" style="background: linear-gradient(135deg, #f0b4b1 0%, #f8d7d4 100%); border-radius: 0 0 20px 20px;">
+    <div class="container py-5">
+        <h1 class="display-4 mb-4">Свяжитесь с нами</h1>
+        <p class="lead mb-0">Мы всегда рады помочь с вашими 3D проектами!</p>
+    </div>
+</section>
+
+<!-- Контактная информация -->
+<section class="py-5" style="background-color: #f5f5f5;">
+    <div class="container">
+        <div class="row g-5 justify-content-center">
+            <!-- Адрес -->
+            <div class="col-lg-4 col-md-6 text-center">
+                <div class="contact-item p-4" style="background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%); border-radius: 20px; box-shadow: 0 10px 30px rgba(46, 27, 71, 0.08); border: 2px solid #f0b4b1; transition: all 0.3s ease;">
+                    <div class="contact-icon mb-4 mx-auto" style="width: 80px; height: 80px; background: linear-gradient(135deg, #f0b4b1, #e8a4a0); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #2e1b47;">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h5 style="color: #2e1b47; font-weight: bold; margin-bottom: 15px;">Адрес</h5>
+                    <p class="text-muted mb-0" style="font-size: 1.1rem;">
+                        г. Рига, ул. Бривибас 123<br>
+                        Латвия, LV-1001
+                    </p>
+                </div>
+            </div>
+
+            <!-- Телефон -->
+            <div class="col-lg-4 col-md-6 text-center">
+                <div class="contact-item p-4" style="background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%); border-radius: 20px; box-shadow: 0 10px 30px rgba(46, 27, 71, 0.08); border: 2px solid #f0b4b1; transition: all 0.3s ease;">
+                    <div class="contact-icon mb-4 mx-auto" style="width: 80px; height: 80px; background: linear-gradient(135deg, #f0b4b1, #e8a4a0); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #2e1b47;">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h5 style="color: #2e1b47; font-weight: bold; margin-bottom: 15px;">Телефон</h5>
+                    <p class="mb-1">
+                        <a href="tel:+37120001234" style="color: #2e1b47; text-decoration: none; font-size: 1.2rem; font-weight: 600;">
+                            +371 20 000 123
+                        </a>
+                    </p>
+                    <p class="text-muted small mb-0">Пн-Пт: 9:00-18:00</p>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-lg-4 col-md-6 text-center">
+                <div class="contact-item p-4" style="background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%); border-radius: 20px; box-shadow: 0 10px 30px rgba(46, 27, 71, 0.08); border: 2px solid #f0b4b1; transition: all 0.3s ease;">
+                    <div class="contact-icon mb-4 mx-auto" style="width: 80px; height: 80px; background: linear-gradient(135deg, #f0b4b1, #e8a4a0); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #2e1b47;">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h5 style="color: #2e1b47; font-weight: bold; margin-bottom: 15px;">Email</h5>
+                    <p class="mb-1">
+                        <a href="mailto:info@webcatalog.lv" style="color: #2e1b47; text-decoration: none; font-size: 1.2rem; font-weight: 600;">
+                            info@webcatalog.lv
+                        </a>
+                    </p>
+                    <p class="text-muted small mb-0">Ответим в течение 24ч</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<<!-- CTA секция (только для авторизованных) -->
+    <section class="py-5 text-center" style="background: linear-gradient(135deg, #2e1b47 0%, #4a355e 100%);">
+        <div class="container">
+            <h3 class="text-white mb-4" style="font-size: 2rem; font-weight: bold;">
+                Есть вопросы по 3D моделям?
+            </h3>
+        
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a href="/AddModel" class="btn" style="
+                    background: linear-gradient(135deg, #f0b4b1, #e8a4a0);
+                    color: #2e1b47;
+                    padding: 18px 50px;
+                    font-size: 1.3rem;
+                    font-weight: 600;
+                    border-radius: 15px;
+                    text-decoration: none;
+                    box-shadow: 0 10px 30px rgba(240, 180, 177, 0.4);
+                    transition: all 0.3s ease;
+                    border: none;
+                    ">
+                    <i class="fas fa-plus me-2"></i>Начать работу
+                </a>
+            }
+            else
+            {
+                <div class="d-flex flex-column align-items-center gap-3">
+                    <p class="text-white-50 mb-0" style="font-size: 1.1rem;">
+                        <i class="fas fa-lock me-2"></i>Требуется вход в аккаунт
+                    </p>
+                    <a asp-page="/Index" class="btn" style="
+                        background: linear-gradient(135deg, #f0b4b1, #e8a4a0);
+                        color: #2e1b47;
+                        padding: 15px 40px;
+                        font-size: 1.2rem;
+                        font-weight: 600;
+                        border-radius: 12px;
+                        text-decoration: none;
+                        box-shadow: 0 8px 25px rgba(240, 180, 177, 0.4);
+                        border: none;
+                        ">
+                        <i class="fas fa-sign-in-alt me-2"></i>Войти в аккаунт
+                    </a>
+                    <p class="text-white-50 small mb-0">
+                        или <a href="/RegistrationPage" style="color: #f0b4b1;">зарегистрироваться</a>
+                    </p>
+                </div>
+            }
+        </div>
+    </section>
+
